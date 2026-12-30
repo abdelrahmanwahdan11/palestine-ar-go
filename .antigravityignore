@@ -1,0 +1,32 @@
+# Heavy Unity generated caches and temp artifacts
+UnityProject/Library/
+UnityProject/Temp/
+UnityProject/Obj/
+UnityProject/Build/
+UnityProject/Builds/
+UnityProject/Logs/
+UnityProject/UserSettings/
+UnityProject/MemoryCaptures/
+
+# IDE and compiler caches
+.vs/
+.idea/
+*.csproj
+*.sln
+*.pdb
+*.mdb
+
+# Python / OS noise
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Sensitive files (never index or read into prompts)
+*.ulf
+*.alf
+*.keystore
+*.jks
+.env
+.env.*
+secrets/

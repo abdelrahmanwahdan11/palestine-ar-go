@@ -1,0 +1,88 @@
+# Unity generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# Nested UnityProject generated folders
+UnityProject/[Ll]ibrary/
+UnityProject/[Tt]emp/
+UnityProject/[Oo]bj/
+UnityProject/[Bb]uild/
+UnityProject/[Bb]uilds/
+UnityProject/[Ll]ogs/
+UnityProject/[Uu]ser[Ss]ettings/
+UnityProject/[Mm]emoryCaptures/
+UnityProject/[Rr]ecordings/
+UnityProject/Assets/AssetStoreTools*
+UnityProject/Assets/Plugins/Editor/JetBrains*
+
+# Visual Studio / Rider / IDE cache
+.vs/
+.idea/
+.gradle/
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Unity3D generated meta files for ignored folders
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Unity3D Generated File On Crash Reports
+sysinfo.txt
+crashlytics-build.properties
+
+# Android build outputs & local keystores (keep secrets out of git)
+*.apk
+*.aab
+*.unitypackage
+*.app
+*.keystore
+*.jks
+local.properties
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS files
+.DS_Store
+Thumbs.db
+*~
+
+# Scratch / preview renders
+blender_previews/
+*.log
+
+# Security: never commit secrets or Unity license files
+*.ulf
+*.alf
+.env
+.env.*
+secrets/
+
+# Explicitly allow release APK artifact for direct GitHub download
+!releases/
+!releases/PalestineARGo.apk

@@ -1,0 +1,189 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!129 &1
+PlayerSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 27
+  productGUID: 8f1d4e62c7b34a91a8d2e5f0c1b2a345
+  AndroidProfiler: 0
+  AndroidFilterTouchesWhenObscured: 0
+  AndroidEnableSustainedPerformanceMode: 0
+  defaultScreenOrientation: 1
+  targetDevice: 2
+  useOnDemandResources: 0
+  accelerometerFrequency: 60
+  companyName: Mazaj Studio
+  productName: Palestine AR Go
+  defaultCursor: {instanceID: 0}
+  cursorHotspot: {x: 0, y: 0}
+  m_SplashScreenBackgroundColor: {r: 0.08, g: 0.14, b: 0.10, a: 1}
+  m_ShowUnitySplashScreen: 0
+  m_ShowUnitySplashLogo: 0
+  defaultIsNativeResolution: 1
+  macRetinaSupport: 1
+  runInBackground: 1
+  captureSingleScreen: 0
+  muteOtherAudioSources: 0
+  Prepare IOS For Recording: 0
+  Force IOS Speakers When Recording: 0
+  deferSystemGesturesMode: 0
+  hideHomeButton: 0
+  submitAnalytics: 0
+  usePlayerLog: 1
+  bakeCollisionMeshes: 0
+  forceSingleInstance: 0
+  useFlipModelSwapchain: 1
+  resizableWindow: 0
+  useMacAppStoreValidation: 0
+  macAppStoreCategory: public.app-category.games
+  gpuSkinning: 1
+  xboxPIXTextureCapture: 0
+  xboxEnableAvatar: 0
+  xboxEnableKinect: 0
+  xboxEnableKinectAutoTracking: 0
+  xboxEnableFitness: 0
+  visibleInBackground: 1
+  allowFullscreenSwitch: 1
+  fullscreenMode: 1
+  xboxSpeechDB: 0
+  xboxEnableHeadOrientation: 0
+  xboxEnableGuest: 0
+  xboxEnablePIXSampling: 0
+  metalFramebufferOnly: 0
+  xboxOneResolution: 0
+  xboxOneSResolution: 0
+  xboxOneXResolution: 0
+  xboxOneMonoLoggingLevel: 0
+  xboxOneLoggingLevel: 0
+  xboxOneDisableEsram: 0
+  xboxOneEnableTypeOptimization: 0
+  xboxOnePresentImmediateThreshold: 0
+  switchQueueCommandMemory: 0
+  switchQueueControlMemory: 0
+  switchQueueComputeMemory: 0
+  switchNVNShaderPoolMemory: 0
+  switchNVNGraphicsFirmwareMemory: 0
+  switchNVNMaxPublicTextureSize: 0
+  switchNVNMaxVRAM: 0
+  switchNVNGraphicsDebugLevel: 0
+  switchEnableLzoCompression: 0
+  switchEnableDebugPad: 0
+  switchEnableRAMDisk: 0
+  switchEnableVRAM: 0
+  switchEnableHeapOptimization: 0
+  switchUseCPUProfiler: 0
+  switchUseGPUProfiler: 0
+  switchEnableFileSystemTrace: 0
+  switchEnableMemoryTrace: 0
+  switchEnableGPUFrames: 0
+  switchEnableShaderCache: 0
+  switchEnableTextureCompression: 0
+  switchEnableMemoryTransfer: 0
+  switchEnableHeapAllocation: 0
+  switchEnableRenderTarget: 0
+  switchEnableVideoPlayback: 0
+  switchEnableAudio: 0
+  switchEnableInput: 0
+  switchEnableMultithreadedRendering: 0
+  switchEnableLowLatencyAudio: 0
+  switchEnableGraphicsJobs: 0
+  switchEnableMultiThreadedRendering: 0
+  switchEnableShaderLoading: 0
+  switchEnableUnityasi: 0
+  switchEnableUnityVSS: 0
+  switchEnableUnityNVN: 0
+  switchEnableUnityXR: 0
+  switchEnableUnityVR: 0
+  switchEnableUnityAR: 0
+  switchEnableUnityCompression: 0
+  switchEnableUnityShaders: 0
+  switchEnableUnityMaterials: 0
+  switchEnableUnityMesh: 0
+  switchEnableUnityTextures: 0
+  switchEnableUnityAudio: 0
+  switchEnableUnityUI: 0
+  switchEnableUnityPhysics: 0
+  switchEnableUnityLighting: 0
+  switchEnableUnityParticles: 0
+  switchEnableUnityPhysics2D: 0
+  switchEnableUnityAndroid: 0
+  switchEnableUnityNetworking: 0
+  switchEnableUnityWebRequest: 0
+  switchEnableUnityAnalytics: 0
+  switchEnableUnityPlatform: 0
+  switchEnableUnityModules: 0
+  switchEnableUnityExtensions: 0
+  switchEnableUnityAndroidVulkan: 0
+  switchEnableUnityAndroidGLES3: 0
+  switchEnableUnityAndroidGLES2: 0
+  switchEnableUnityAndroidIL2CPP: 0
+  switchEnableUnityAndroidARM64: 0
+  switchEnableUnityAndroidARMv7: 0
+  switchEnableUnityAndroidx86: 0
+  switchEnableUnityAndroidx64: 0
+  switchEnableUnityAndroidx86_64: 0
+  switchEnableUnityAndroidx86_32: 0
+  switchEnableUnityAndroidx86_16: 0
+  switchEnableUnityAndroidx86_8: 0
+  switchEnableUnityAndroidx86_4: 0
+  switchEnableUnityAndroidx86_2: 0
+  switchEnableUnityAndroidx86_1: 0
+  activeInputHandler: 2
+  cloudProjectId: 
+  framebufferDepth: 24
+  qualitySettingsNames:
+  - Low
+  - Medium
+  - High
+  projectName: Palestine AR Go
+  organizationId: 
+  cloudEnabled: 0
+  legacyClampBlendShapeWeights: 0
+  virtualTexturingSupportEnabled: 0
+  insecureHttpOption: 0
+  disableOldInputManagerSupport: 0
+  enableNewInputSystem: 1
+  stripEngineCode: 1
+  iPhoneStrippingLevel: 0
+  iPhoneScriptCallOptimization: 0
+  forceInternetPermission: 0
+  forceSDCardPermission: 0
+  CreateWallpaper: 0
+  androidSplitApplicationBinary: 0
+  keepLoadedShadersAlive: 0
+  StripUnusedMeshComponents: 1
+  strictShaderVariantMatching: 0
+  VertexChannelCompressionMask: 4054
+  androidETC2Fallback: 0
+  androidMinSdkVersion: 26
+  androidTargetSdkVersion: 0
+  androidPreferredInstallLocation: 1
+  androidTargetArchitectures: 2
+  scriptingBackend:
+    Android: 1
+  il2cppCompilerConfiguration:
+    Android: 1
+  managedStrippingLevel:
+    Android: 1
+  applicationIdentifier:
+    Android: com.mazaj.palestineargo
+  buildNumber:
+    Android: 1
+  bundleVersion: 1.0.0
+  allowedAutorotateToPortrait: 1
+  allowedAutorotateToPortraitUpsideDown: 0
+  allowedAutorotateToLandscapeLeft: 0
+  allowedAutorotateToLandscapeRight: 0
+  m_GraphicsAPI:
+    Android: 2
+  m_BuildTargetGraphicsAPIs:
+  - m_BuildTarget: AndroidPlayer
+    m_APIs: 0b000000
+    m_Automatic: 0
+  m_AndroidSupportedAspectRatio:
+    AndroidMaxAspectRatio: 2.4
+  m_AndroidBuildSystem: 1
+  androidDefaultWindowWidth: 1080
+  androidDefaultWindowHeight: 1920
+  androidMaxAspectRatio: 2.4
+  androidUseCustomKeystore: 0
