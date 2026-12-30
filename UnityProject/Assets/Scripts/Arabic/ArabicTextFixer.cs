@@ -190,6 +190,12 @@ namespace PalestineARGo.Arabic
                     {
                         idx--;
                     }
+                    // Allow leading '+' or '-' directly preceding a digit/letter (e.g. "+100 XP")
+                    if (idx >= 0 && (shaped[idx] == '+' || shaped[idx] == '-') &&
+                        idx + 1 <= end && IsLtrRunChar(shaped[idx + 1]))
+                    {
+                        idx--;
+                    }
                     // Trim trailing spaces/punctuation captured at left boundary
                     int start = idx + 1;
                     while (start < end && (shaped[start] == ' ' || shaped[start] == '.'))
