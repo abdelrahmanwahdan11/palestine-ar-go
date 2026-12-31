@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """
-Reuse the existing Palestine AR Go Blender 4.2 generator to export all 7 animated
-heritage models natively as glTF 2.0 binary (.glb) files into GodotProject/assets/models/.
-Leaves UnityProject/ completely untouched.
+Reuse the modular Palestine AR Go Blender 4.2 generator to export all 16
+heritage assets (5 animated characters, Landmark_AqsaDome, OliveToken,
+5 Heritage Booths, and 4 Modular Pavilion architectural kit pieces) natively
+as glTF 2.0 binary (.glb) files into GodotProject/assets/models/.
 
 Usage:
-    blender --background --python-exit-code 1 --python scripts/export_godot_glb.py
+    PALESTINE_QUALITY_TIER=STANDARD blender --background --python-exit-code 1 \
+        --python scripts/export_godot_glb.py
 """
 
 import os
@@ -35,6 +37,8 @@ def export_scene_as_glb(name: str):
         if obj.type in ("MESH", "ARMATURE", "EMPTY"):
             obj.select_set(True)
     out_path = os.path.join(GODOT_MODELS_DIR, f"{name}.glb")
+    has_arm = any(o.type == "ARMATURE" for o in bpy.context.scene.objects)
+    has_anim = has_arm or any(o.animation_data and o.animation_data.action for o in bpy.context.scene.objects)
     bpy.ops.export_scene.gltf(
         filepath=out_path,
         export_format="GLB",
@@ -44,46 +48,46 @@ def export_scene_as_glb(name: str):
         export_normals=True,
         export_materials="EXPORT",
         export_image_format="AUTO",
-        export_animations=True,
+        export_animations=has_anim,
         export_animation_mode="ACTIONS",
-        export_nla_strips=True,
-        export_skins=True,
+        export_nla_strips=has_arm,
+        export_skins=has_arm,
         export_yup=True,
     )
-    print(f"[OK] Exported GLB: {out_path} ({os.path.getsize(out_path)/1024.0:.1f} KB)")
-
-
-def _patched_export_fbx(name: str):
-    export_scene_as_glb(name)
+    print(f"[OK] Exported GLB [{gpa.DETAIL_QUALITY_TIER}]: {out_path} ({os.path.getsize(out_path)/1024.0:.1f} KB)")
 
 
 def main():
-    print("=== Palestine AR Go — Godot 4 glTF 2.0 (.glb) Export Pipeline ===")
+    print(f"=== Palestine AR Go — Godot 4 GLB Export Pipeline (Tier: {gpa.DETAIL_QUALITY_TIER}) ===")
     tex = gpa.generate_procedural_textures()
-    print(f"[OK] Generated {len(tex)} textures in {GODOT_TEX_DIR}")
+    print(f"[OK] Generated {len(tex)} procedural textures in {GODOT_TEX_DIR}")
 
-    # Monkey-patch export_fbx for the 5 humanoid characters
-    gpa.export_fbx = _patched_export_fbx
+    # Patch export_fbx so every builder exports cleanly to GLB directly into GodotProject/assets/models/
+    gpa.export_fbx = export_scene_as_glb
+
+    # 7 preserved heritage models
     gpa.build_hakawati(tex)
-    gpa.build_farmer_olive(tex)
+    gpa.build_farmer_olive(tex, include_attached_tree=False)
     gpa.build_poet_adib(tex)
     gpa.build_artist_tatreez(tex)
     gpa.build_historian_quds(tex)
-
-    # Landmark_AqsaDome and OliveToken call bpy.ops.export_scene.fbx directly, so redirect FBX to temp dir and export GLB
-    orig_dir = gpa.MODELS_DIR
-    tmp_fbx_dir = os.path.join(REPO_ROOT, "blender_previews", "_tmp_fbx")
-    os.makedirs(tmp_fbx_dir, exist_ok=True)
-    gpa.MODELS_DIR = tmp_fbx_dir
-
     gpa.build_landmark_aqsa_dome(tex)
-    export_scene_as_glb("Landmark_AqsaDome")
-
     gpa.build_olive_token()
-    export_scene_as_glb("OliveToken")
 
-    gpa.MODELS_DIR = orig_dir
-    print("=== ALL 7 GODOT GLB MODELS EXPORTED SUCCESSFULLY ===")
+    # 5 heritage booths via BaseBoothBuilder
+    gpa.build_booth_hakawati(tex)
+    gpa.build_booth_olive(tex)
+    gpa.build_booth_poetry(tex)
+    gpa.build_booth_tatreez(tex)
+    gpa.build_booth_quds(tex)
+
+    # 4 modular pavilion architecture kit modules
+    gpa.build_pavilion_arch_bay(tex)
+    gpa.build_pavilion_portal(tex)
+    gpa.build_pavilion_dome(tex)
+    gpa.build_pavilion_lantern(tex)
+
+    print("=== ALL 16 GODOT GLB MODELS EXPORTED SUCCESSFULLY ===")
 
 
 if __name__ == "__main__":

@@ -1,23 +1,23 @@
 ; Engine configuration file.
-; Generated for Palestine AR Go (فلسطين جو) — Godot 4.5.2 LTS
+; Palestine AR Go (فلسطين جو) — Spatial AR Walk-In Heritage Pavilion (Godot 4.5.2 LTS)
 
 config_version=5
 
 [application]
 
 config/name="Palestine AR Go"
-config/description="لعبة واقع معزز جغرافية لإحياء التراث والمدن والشخصيات التاريخية الفلسطينية"
-config/version="1.0.0"
-run/main_scene="res://scenes/MainMap.tscn"
+config/description="معرض وبوابة واقع معزز مكانية لإحياء التراث والشخصيات التاريخية الفلسطينية"
+config/version="2.0.0"
+run/main_scene="res://scenes/HeritagePavilion.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://assets/ui/AppIcon.png"
 
 [autoload]
 
+BoothRegistry="*res://scripts/booth_registry.gd"
 GameState="*res://scripts/game_state.gd"
 AudioManager="*res://scripts/audio_manager.gd"
 ArabicTTS="*res://scripts/arabic_tts.gd"
-GeoLocation="*res://scripts/geo_location.gd"
 
 [display]
 

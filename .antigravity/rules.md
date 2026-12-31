@@ -1,50 +1,21 @@
-# Palestine AR Go — Architecture Rules & Governance
+# Palestine AR Go — Architecture Rules & Governance (v2.0)
 
-## 1. Project Overview
+## 1. Product Vision
 - **Product Name:** Palestine AR Go (فلسطين جو)
 - **Company:** Mazaj Studio
 - **Bundle Identifier:** `com.mazaj.palestineargo`
-- **Engine Target:** Unity 6 (`6000.0.x` LTS) with AR Foundation + ARCore XR Plugin
-- **Asset Pipeline:** Automated Blender 4.2+ Python generation (`scripts/generate_palestine_assets.py`) & procedural WAV audio (`scripts/generate_palestine_audio.py`)
-- **Output Artifact:** `releases/PalestineARGo.apk` (target size 25MB–85MB, strictly under GitHub's 100MB single-file limit)
+- **Experience Concept:** **AR Walk-In Heritage Pavilion / Spatial Portal** (NOT a street map / Pokémon GO clone!). The player launches directly into the live rear camera view, places a monumental 3.5m Jerusalem stone Heritage Pavilion in their room/home, walks through the entrance portal via real footsteps/gyroscope or translucent virtual joystick, visits interactive heritage booths, speaks face-to-face with animated Palestinian characters (Arabic TTS + RTL Glassmorphism dialogue), answers trivia (+100 XP & gold medal), and takes souvenir AR photos.
+- **Primary Engine:** Godot `4.5.2-stable` (`GL Compatibility`, ARM64) — open-source headless Android APK exporter (`scripts/build_godot_apk.sh`).
+- **Asset Pipeline:** Modular Blender `4.2+` Python (`scripts/generate_palestine_assets.py` -> FBX, `scripts/export_godot_glb.py` -> GLB) with unified `DETAIL_QUALITY_TIER`, `MaterialLibrary`, `BaseCharacterBuilder`, and `BaseBoothBuilder`.
+- **Output Artifact:** `releases/PalestineARGo.apk` (strictly under GitHub's 100 MB single-file limit).
 
-## 2. Repository Structure
-```text
-/
-├── .antigravity/
-│   ├── mcp_config.json         # Unity & Blender MCP definitions (do not commit secrets)
-│   └── rules.md                # This governance file
-├── .github/workflows/
-│   └── build-android.yml       # Optional CI build workflow using Unity GameCI + GitHub Secrets
-├── scripts/
-│   ├── generate_palestine_assets.py  # Blender 4.2+ procedural FBX + PBR + animation generator
-│   └── generate_palestine_audio.py   # Procedural Maqam Hijaz/Bayati & SFX WAV generator
-├── UnityProject/
-│   ├── Assets/
-│   │   ├── Art/Models/         # 7 animated heritage FBX models + embedded PBR textures
-│   │   ├── Audio/              # Procedural WAV music & SFX
-│   │   ├── Editor/             # SceneBuilder, AutomatedAndroidBuilder, CompileChecker
-│   │   ├── Plugins/Android/    # AndroidManifest.xml (ARCore optional + permissions)
-│   │   ├── Resources/          # Runtime-loaded fonts/icons/configs if needed
-│   │   ├── Scenes/             # MainMapScene.unity, AREncounterScene.unity
-│   │   └── Scripts/            # Core C# runtime modules
-│   ├── Packages/manifest.json
-│   └── ProjectSettings/
-└── releases/
-    └── PalestineARGo.apk
-```
+## 2. Mandatory Engineering Standards
+1. **No Hardcoded Booths:** All pavilion layout parameters, booth metadata, character/booth model paths, dialogue, stories, audio cues, and trivia quizzes live exclusively in `GodotProject/data/booths_config.json` loaded dynamically by `BoothRegistry` (`booth_registry.gd`).
+2. **Dynamic Modular Hall Generation:** `ModularPavilionGenerator` (`modular_pavilion_generator.gd`) calculates arched bay rows, back apse placement, floor carpet length, hanging lanterns, and central golden dome positioning automatically for ANY booth count `N`.
+3. **Live Camera AR First + Graceful Fallback:** Immediately activates `CameraServer`/`CameraFeed.FEED_BACK` (`Environment.BG_CANVAS`). Falls back to the warm golden-hour 3D Jerusalem courtyard only if camera permission is denied or no camera feed exists.
+4. **Native Arabic RTL:** Every 2D `Label`/`Button` and 3D `Label3D` sets `text_direction = RTL`, `language = "ar"`, and uses `ArabicSans.ttf` / `ArabicSans-Bold.ttf` shaped by Godot's native HarfBuzz/BiDi engine.
+5. **Android Mobile Performance:** Keep textures compact (`512x512` at `STANDARD` tier), avoid exceeding GLES3 per-object light limits (use 1 `SpotLight3D` per booth + emissive lantern cores), and ship ARM64 only (`arm64-v8a`).
+6. **Secret Hygiene:** Never commit keystores (`*.keystore`, `*.jks`), Unity licenses (`*.ulf`, `*.alf`), API keys, or tokens.
+7. **Visual QA Before Release:** Always verify rendered screenshots from exterior portal, interior corridor, dome upward view, individual booths, and active dialogue panel before committing `releases/PalestineARGo.apk`.
 
-## 3. Mandatory Engineering Standards
-1. **Zero-GUI Blocking:** Invoke Unity, Blender, and Gradle headlessly (`-batchmode -nographics -quit` / `--background --python`).
-2. **Mandatory Arabic RTL Support:** Every Arabic string rendered in `TextMeshProUGUI` (or legacy UI `Text`) MUST pass through `ArabicTextFixer.Fix(...)` which performs contextual Arabic shaping (Isolated, Initial, Medial, Final, Lam-Alef ligatures) and visual RTL reversal while preserving Latin tokens and digits.
-3. **Self-Healing Compile Loop:** After any C# script changes, verify compilation with zero `error CS` messages in `Editor.log` (or CI build log) before advancing phases.
-4. **GitHub 100MB Limit & Mobile Optimization:**
-   - Texture compression: ASTC 6x6 on Android.
-   - Scripting Backend: IL2CPP, ARM64 only, `Strip Engine Code = true`, `Managed Stripping Level = Low/Medium` (preserving `AndroidJavaObject`, `TextMeshPro`, and `ARFoundation` reflection types).
-   - Keep meshes clean and low-to-mid poly suitable for mobile AR at 60 FPS.
-5. **100% Self-Contained Assets:** All textures, audio, app icons, prefabs, scenes, and materials are generated procedurally or wired via `Assets/Editor/SceneBuilder.cs` so there are zero missing references.
-6. **Credential & Secret Hygiene:**
-   - Never commit Unity licenses (`*.ulf`, `*.alf`), Android release keystores (`*.keystore`, `*.jks`), passwords, API keys, or tokens.
-   - Use environment variables or GitHub Actions Secrets (`UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`, `UNITY_SERIAL`) in automated builds.
-   - Development builds may generate a local untracked debug keystore or use Unity's built-in Android debug signing.
-7. **AR Resilience:** Always configure `com.google.ar.core` as `optional` in `AndroidManifest.xml`, and provide a 2.5-second instant fallback ("Place in Front" / وضع أمامي مباشرة) with gyroscopic stabilization so the encounter works on all Android devices and low-light environments.
+See [`ARCHITECTURE_UPGRADES.md`](../ARCHITECTURE_UPGRADES.md) for adding new booths (e.g., Palestinian Kitchen) and running quality upgrade waves.

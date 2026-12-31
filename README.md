@@ -1,83 +1,66 @@
-# فلسطين جو | Palestine AR Go
+# فلسطين جو | Palestine AR Go (v2.0)
 
 <div align="center">
 
 <img src="GodotProject/assets/ui/AppIcon.png" alt="Palestine AR Go Icon" width="140" />
 
-**لعبة واقع معزز جغرافية لإحياء التراث، المدن، والشخصيات التاريخية الفلسطينية**
+**معرض وبوابة واقع معزز مكانية (AR Walk-In Heritage Pavilion / Spatial Portal)**  
+يفتحها اللاعب داخل منزله عبر كاميرا الهاتف ويتجول فعلياً بين الأجنحة التراثية الفلسطينية ليتحدث وجهاً لوجه مع شخصياتها التاريخية!
 
-*A location-based Augmented Reality heritage game built with Godot 4.5.2 (open-source, MIT) — with the original Unity 6 project preserved alongside it.*
-
-[![Download APK](https://img.shields.io/badge/Download-PalestineARGo.apk%20(29.62%20MB)-1E5631?style=for-the-badge&logo=android)](https://github.com/abdelrahmanwahdan11/palestine-ar-go/raw/main/releases/PalestineARGo.apk)
+[![Download APK](https://img.shields.io/badge/Download-PalestineARGo.apk%20(34.77%20MB)-1E5631?style=for-the-badge&logo=android)](https://github.com/abdelrahmanwahdan11/palestine-ar-go/raw/main/releases/PalestineARGo.apk)
 ![Godot 4.5.2](https://img.shields.io/badge/Godot-4.5.2%20LTS%20(ARM64)-478CBF?style=for-the-badge&logo=godotengine)
 ![Blender 4.2](https://img.shields.io/badge/Blender-4.2.23%20LTS-E87D0D?style=for-the-badge&logo=blender)
-![Unity 6 Preserved](https://img.shields.io/badge/Unity%206-Source%20Preserved-000000?style=for-the-badge&logo=unity)
+![Modular Architecture](https://img.shields.io/badge/Architecture-Modular%20%26%20Wave--Upgradeable-EAB83D?style=for-the-badge)
 
 </div>
 
 ---
 
-## 📥 تحميل وتثبيت ملف الـ APK الجاهز (Direct Android APK)
+## 📥 تحميل وتثبيت ملف الـ APK (Android ARM64)
 
 - **رابط التحميل المباشر:** [`releases/PalestineARGo.apk`](https://github.com/abdelrahmanwahdan11/palestine-ar-go/raw/main/releases/PalestineARGo.apk)
-- **الحجم:** `29.62 MB` (`31,061,869 bytes`) — موقّع بـ Debug Keystore ومضبوط على `ARM64` (`arm64-v8a`)
-- **معرّف الحزمة (Package ID):** `com.mazaj.palestineargo` (`v1.0.0`, `minSdkVersion 24` / Android 7.0+, `targetSdkVersion 35` / Android 15)
-- **المحرك المصدّر:** Godot `4.5.2-stable` (مفتوح المصدر بدون أي رخصة أو تسجيل دخول، `GL Compatibility`)
-- **الصلاحيات المضمّنة في `AndroidManifest.xml`:** `CAMERA`, `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `VIBRATE`, `INTERNET`
-
-### طريقة التثبيت على هاتف أندرويد
-1. حمّل ملف [`PalestineARGo.apk`](https://github.com/abdelrahmanwahdan11/palestine-ar-go/raw/main/releases/PalestineARGo.apk) على هاتفك (Android 7.0 أو أحدث، معمارية 64-bit).
-2. فعّل خيار «التثبيت من مصادر غير معروفة» عند الطلب.
-3. ثبّت التطبيق وامنحه صلاحيات الكاميرا والموقع عند التشغيل الأول.
+- **الحجم:** `34.77 MB` (`36,457,584 bytes`) — موقّع بـ Debug Keystore ومضبوط على `arm64-v8a`
+- **معرّف الحزمة:** `com.mazaj.palestineargo` (`v2.0.0`, `versionCode 2`, `minSdkVersion 24` / Android 7.0+, `targetSdkVersion 35` / Android 15)
+- **الصلاحيات المضمّنة في `AndroidManifest.xml`:** `CAMERA`, `INTERNET`, `VIBRATE`
 
 ---
 
-## 🌟 المميزات الرئيسية (العربية)
+## 📸 لقطات حقيقية من المعرض المكاني
 
-- **خريطة تراثية ثلاثية الأبعاد ورادار حي (`MainMap.tscn`):** شبكة أرضية مضيئة بألوان التراث الفلسطيني (أخضر زيتوني، ذهبي، عاجي، أحمر قاني) وحلقات نبضية ومسافات عربية حية (`Label3D`) حول الشخصيات والمنارات ضمن نطاق 20–120 متراً.
-- **عصا التحكم الافتراضية وبوابة المدن الفلسطينية (9 مدن حقيقية):** تنقّل سلس من داخل الغرفة + قائمة انتقال فوري بإحداثيات حقيقية إلى: **القدس، رام الله، نابلس، الخليل، يافا، حيفا، غزة، بيت لحم، عكا** مع تغيير طابع الخريطة ومعلومات المدينة (كما يتكامل `GeoLocation` مع البوصلة المغناطيسية وصلاحيات Android وجاهز لربط إضافة GPS أصلية عند توفرها).
-- **طور الاكتشاف بالواقع المعزز (`AREncounter.tscn`):** بث كاميرا الهاتف الخلفية الحي عبر `CameraServer`/`CameraFeed` (`Environment.BG_CANVAS`) مع خلفية بديلة أنيقة تلقائياً، وتتبع جيروسكوبي، وزر **«وضع أمامي مباشرة»** بعد 2.5 ثانية لثبات التجربة على جميع الهواتف.
-- **غصن الزيتون الذهبي (`OliveToken.glb`):** اسحب الغصن للأعلى (أو استخدم زر الإلقاء السريع) لرميه نحو حلقة التوهج مع جزيئات ذهبية (`CPUParticles3D`)، حركة تحية `Greeting_Celebration`، تكبير سينمائي، واهتزاز هاتف (`Input.vibrate_handheld`).
-- **دعم عربي RTL أصلي 100% + ناطق صوتي عربي:** تشكيل وحروف متصلة تلقائية عبر محرك HarfBuzz/BiDi المدمج في Godot 4 باستخدام خط `ArabicSans.ttf` / `ArabicSans-Bold.ttf`، مع نطق صوتي عربي أصلي عبر `DisplayServer.tts_speak()` (`android.speech.tts.TextToSpeech`) وموسيقى بديلة آمنة عند غياب حزمة الصوت العربي.
-- **بطاقة الهوية التاريخية، التحدي الثقافي (+100 XP)، والموسوعة (My Collection):** اختبار سريع من 3 خيارات يمنح وساماً ذهبياً وحفظ دائم عبر `user://palestine_ar_go_save.json`، وموسوعة ثلاثية الأبعاد بـ `SubViewport` لتدوير المجسمات **360 درجة** وإعادة سماع القصص.
+| بوابة الدخول (3.5م + القبة الذهبية) | داخل القاعة نحو جناح القدس | الحوار المباشر (Glassmorphism RTL) |
+|---|---|---|
+| <img src="docs/screenshots/01_exterior_portal.png" width="240" /> | <img src="docs/screenshots/02_interior_corridor.png" width="240" /> | <img src="docs/screenshots/08_dialogue_hud.png" width="240" /> |
 
----
-
-## ✨ Key Features (English)
-
-- **Self-Contained Godot 4.5.2 Build (`GodotProject/`):** Zero license barriers, headless export via `scripts/build_godot_apk.sh`, native HarfBuzz Arabic RTL rendering, and universal Android `GL Compatibility` rendering.
-- **Preserved Unity 6 Source (`UnityProject/`):** All original C# scripts (`ArabicTextFixer.cs`, `SceneBuilder.cs`, `AutomatedAndroidBuilder.cs`), FBX models, `AndroidManifest.xml`, and `.github/workflows/build-android.yml` remain intact if you later want a Unity 6 + ARCore build.
-- **All 7 Procedural Blender 4.2 Animated Heritage Models (`.glb` + `.fbx`):**
-
-| # | الملف (`Godot` / `Unity`) | الاسم | المدينة | الحركات |
+| جناح الحكواتي | جناح الأرض والزيتون | جناح الأدب والشعر | جناح التطريز | جناح القدس والتاريخ |
 |---|---|---|---|---|
-| 1 | `Hakawati.glb` / `.fbx` | الحكواتي الفلسطيني | القدس | `Idle_Breathing`, `Greeting_Celebration` |
-| 2 | `Farmer_Olive.glb` / `.fbx` | حارس الأرض والمزارع (مع شجرة زيتون معمّرة) | رام الله | `Idle_Breathing`, `Greeting_Celebration` |
-| 3 | `Poet_Adib.glb` / `.fbx` | الشاعر والأديب الفلسطيني | حيفا | `Idle_Breathing`, `Greeting_Celebration` |
-| 4 | `Artist_Tatreez.glb` / `.fbx` | سيدة التطريز الفلسطيني | بيت لحم | `Idle_Breathing`, `Greeting_Celebration` |
-| 5 | `Historian_Quds.glb` / `.fbx` | المؤرخ والرحالة المقدسي | عكا | `Idle_Breathing`, `Greeting_Celebration` |
-| 6 | `Landmark_AqsaDome.glb` / `.fbx` | منارة قبة الصخرة المشرفة (Beacon) | القدس | `Float_Rotate` |
-| 7 | `OliveToken.glb` / `.fbx` | غصن الزيتون المضيء | — | `Float_Rotate` |
+| <img src="docs/screenshots/03_booth_hakawati.png" width="170" /> | <img src="docs/screenshots/04_booth_farmer_olive.png" width="170" /> | <img src="docs/screenshots/05_booth_poet_adib.png" width="170" /> | <img src="docs/screenshots/06_booth_artist_tatreez.png" width="170" /> | <img src="docs/screenshots/07_booth_historian_quds.png" width="170" /> |
 
 ---
 
-## 🛠️ إعادة توليد الأصول وبناء الـ APK (Reproducing the Build)
+## 🌟 المميزات الأساسية في الإصدار 2.0
+
+- **بوابة واقع معزز حية فوراً (`HeritagePavilion.tscn`):** تفتح الكاميرا الخلفية مباشرة (`CameraServer`/`CameraFeed.FEED_BACK` عبر `Environment.BG_CANVAS`) مع فناء مقدسي ثلاثي الأبعاد كخطة بديلة فقط عند رفض إذن الكاميرا أو غيابها، وزر **«ضع المعرض أمامي الآن»**.
+- **حركة مكانية مزدوجة (`SpatialLocomotion`):** دمج مستشعر الجيروسكوب للدوران 360° وعدّاد خطوات المشي (`Accelerometer`) مع عصا تحكم شفافة وأنيقة أسفل الشاشة (`VirtualJoystick`) والسحب الاختياري للالتفات.
+- **معمارية معيارية قابلة للتوسع (`BoothRegistry` + `ModularPavilionGenerator`):** تُقرأ جميع الأجنحة ديناميكياً من [`GodotProject/data/booths_config.json`](GodotProject/data/booths_config.json)؛ إضافة جناح سادس أو سابع تبني الأقواس والإضاءة والسجادة واللافتة تلقائياً دون تعديل المشهد.
+- **خط إنتاج Blender موحد (`DETAIL_QUALITY_TIER`):** فُصل بناء الشخصيات والأجنحة وخامات PBR داخل `BaseCharacterBuilder` و`BaseBoothBuilder` و`MaterialLibrary` في [`scripts/generate_palestine_assets.py`](scripts/generate_palestine_assets.py).
+- **تفاعل حي وصوتي وجهاً لوجه:** توجه سلس نحو اللاعب (`Look-At`)، حركة تحية `Greeting_Celebration` وجزيئات ذهبية، نطق عربي أصلي (`ArabicTTS` / Android TTS)، لوحة حوار شفافة RTL بثلاثة أزرار (*حدثني عن قصتك وتراثك*، *اسألني سؤالاً ثقافياً +100 XP*، *التقط صورة تذكارية*).
+- **واجهة عصرية نظيفة (Modern Glassmorphism):** شريط علوي رشيق يعرض `0/5 أجنحة` ونقاط الخبرة والرتبة والأوسمة، زر **إعادة ضبط المعرض**، زر **كتم/تشغيل الموسيقى الشرقية**، وزر **الموسوعة** ثلاثية الأبعاد (360°).
+
+> راجع دليل التطوير والترقية: [`ARCHITECTURE_UPGRADES.md`](ARCHITECTURE_UPGRADES.md)
+
+---
+
+## 🛠️ إعادة توليد الأصول وبناء الـ APK
 
 ```bash
-# 1. توليد الصوتيات والأيقونة ونماذج Blender (FBX + GLB)
-python3 scripts/generate_palestine_audio.py
-python3 scripts/generate_ui_assets.py
-blender --background --python-exit-code 1 --python scripts/generate_palestine_assets.py
-blender --background --python-exit-code 1 --python scripts/export_godot_glb.py
+# توليد 16 مجسم FBX وGLB (يمكن تغيير المستوى: DRAFT / STANDARD / HIGH)
+PALESTINE_QUALITY_TIER=STANDARD blender --background --python-exit-code 1 --python scripts/generate_palestine_assets.py
+PALESTINE_QUALITY_TIER=STANDARD blender --background --python-exit-code 1 --python scripts/export_godot_glb.py
 
-# 2. تصدير ملف releases/PalestineARGo.apk عبر Godot 4.5.2 (مفتوح المصدر)
+# تصدير وفحص ملف releases/PalestineARGo.apk
 ./scripts/build_godot_apk.sh
 ```
 
-> **بناء Unity 6 الاختياري:** `./scripts/build_apk.sh` أو تشغيل مسار GitHub Actions (`.github/workflows/build-android.yml`) عند إضافة رخصة Unity في أسرار المستودع.
-
----
-
 <div align="center">
-<b>Mazaj Studio</b> • <code>com.mazaj.palestineargo</code> • Godot 4.5.2 LTS (ARM64) &amp; Unity 6 Ready
+<b>Mazaj Studio</b> • <code>com.mazaj.palestineargo</code> • Godot 4.5.2 LTS (ARM64) • Blender 4.2.23 LTS
 </div>

@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0",
+  "pavilion": {
+    "title_ar": "معرض فلسطين التراثي",
+    "subtitle_ar": "بوابة الواقع المعزز المكانية",
+    "wall_height": 3.5,
+    "bay_width": 3.0,
+    "bay_spacing": 3.0,
+    "aisle_half_width": 1.85,
+    "booth_center_x": 2.65,
+    "wall_offset_x": 3.55,
+    "entrance_offset_z": 2.75,
+    "portal_model": "res://assets/models/Pavilion_Portal.glb",
+    "arch_bay_model": "res://assets/models/Pavilion_ArchBay.glb",
+    "dome_model": "res://assets/models/Pavilion_Dome.glb",
+    "lantern_model": "res://assets/models/Pavilion_Lantern.glb",
+    "carpet_texture": "res://assets/textures/tex_carpet.png",
+    "limestone_texture": "res://assets/textures/tex_limestone.png",
+    "aqsa_tile_texture": "res://assets/textures/tex_aqsa_tile.png",
+    "tatreez_texture": "res://assets/textures/tex_tatreez.png"
+  },
+  "booths": [
+    {
+      "id": "hakawati",
+      "booth_title_ar": "جناح الحكواتي",
+      "character_name_ar": "الحكواتي الفلسطيني",
+      "character_title_ar": "راوي الذاكرة والحكايات",
+      "city_ar": "القدس",
+      "era_ar": "التراث الشعبي العثماني والحديث",
+      "character_fbx": "Hakawati.fbx",
+      "character_model": "res://assets/models/Hakawati.glb",
+      "booth_fbx": "Booth_Hakawati.fbx",
+      "booth_model": "res://assets/models/Booth_Hakawati.glb",
+      "character_scale": 0.96,
+      "character_offset": [0.0, 0.08, 0.06],
+      "accent_color": "#DC3838",
+      "audio_cue": "sfx_discover",
+      "greeting_ar": "أهلاً بك يا ضيفي العزيز في جناح الحكواتي! اجلس قريباً مني لأروي لك حكايات القدس ونابلس ويافا.",
+      "story_ar": "كان الحكواتي يجوب مقاهي القدس ونابلس ويافا حاملاً كتاب الحكايات الذهبي وعصاه الخشبية، يجمع الكبار والصغار ليروي لهم قصص الشجاعة والكرم والتراث الشفوي الفلسطيني العريق الذي يحفظ ذاكرة الأجيال.",
+      "xp_discover": 50,
+      "quiz": {
+        "question_ar": "ماذا يمثل فن الحكاية الشعبية الفلسطينية؟",
+        "options_ar": [
+          "التراث الشفوي والذاكرة الجماعية",
+          "فن صناعة السفن فقط",
+          "العمارة الصناعية الحديثة"
+        ],
+        "correct_index": 0,
+        "xp_reward": 100
+      }
+    },
+    {
+      "id": "farmer_olive",
+      "booth_title_ar": "جناح الأرض والزيتون",
+      "character_name_ar": "المزارع الفلسطيني",
+      "character_title_ar": "حارس الأرض والزيتون المعمّر",
+      "city_ar": "رام الله",
+      "era_ar": "إرث زراعي منذ أكثر من 5000 عام",
+      "character_fbx": "Farmer_Olive.fbx",
+      "character_model": "res://assets/models/Farmer_Olive.glb",
+      "booth_fbx": "Booth_Olive.fbx",
+      "booth_model": "res://assets/models/Booth_Olive.glb",
+      "character_scale": 0.96,
+      "character_offset": [0.10, 0.08, 0.08],
+      "accent_color": "#6BB856",
+      "audio_cue": "sfx_discover",
+      "greeting_ar": "حيّاك الله يا ابن الأرض الطيبة! هذه شجرة زيتون معمّرة تشهد على تلاحم أهل فلسطين منذ آلاف السنين.",
+      "story_ar": "يرتدي الفلاح الفلسطيني الكوفية البيضاء والسوداء التي ترمز نقوشها إلى شباك الصيد وأوراق الزيتون والتلاحم. يعيش شجر الزيتون في جبال فلسطين آلاف السنين، وموسم القطاف الجماعي يسمى العونة حيث تتعاون العائلات بفرح وأغاني تراثية.",
+      "xp_discover": 50,
+      "quiz": {
+        "question_ar": "ماذا يسمى موسم التعاون الجماعي لقطف الزيتون في فلسطين؟",
+        "options_ar": [
+          "العونة",
+          "المرساة",
+          "البرواز"
+        ],
+        "correct_index": 0,
+        "xp_reward": 100
+      }
+    },
+    {
+      "id": "poet_adib",
+      "booth_title_ar": "جناح الأدب والشعر",
+      "character_name_ar": "الشاعر والأديب الفلسطيني",
+      "character_title_ar": "صوت القصيدة والهوية",
+      "city_ar": "حيفا",
+      "era_ar": "الأدب العربي المعاصر",
+      "character_fbx": "Poet_Adib.fbx",
+      "character_model": "res://assets/models/Poet_Adib.glb",
+      "booth_fbx": "Booth_Poetry.fbx",
+      "booth_model": "res://assets/models/Booth_Poetry.glb",
+      "character_scale": 0.96,
+      "character_offset": [-0.12, 0.08, 0.06],
+      "accent_color": "#4A8FE0",
+      "audio_cue": "sfx_discover",
+      "greeting_ar": "مرحباً بك في رحاب الكلمة والقصيدة! هنا تكتب فلسطين ذاكرتها بالحبر والياسمين والأمل.",
+      "story_ar": "حملت القصيدة الفلسطينية ملامح الأرض والبرتقال والذاكرة إلى كل أنحاء العالم. كتب الشعراء والأدباء عن الأمل والجمال والكرامة الإنسانية لتبقى الكلمة العربية جسراً مضيئاً يربط الأجيال.",
+      "xp_discover": 50,
+      "quiz": {
+        "question_ar": "أي من الرموز التالية يتكرر في الأدب الفلسطيني؟",
+        "options_ar": [
+          "الزيتون وبرتقال يافا",
+          "القطب المتجمد",
+          "جبال الألب"
+        ],
+        "correct_index": 0,
+        "xp_reward": 100
+      }
+    },
+    {
+      "id": "artist_tatreez",
+      "booth_title_ar": "جناح التطريز الفلسطيني",
+      "character_name_ar": "فنانة التطريز الفلسطيني",
+      "character_title_ar": "حافظة فن التطريز اليدوي",
+      "city_ar": "بيت لحم",
+      "era_ar": "تراث عالمي — اليونسكو 2021",
+      "character_fbx": "Artist_Tatreez.fbx",
+      "character_model": "res://assets/models/Artist_Tatreez.glb",
+      "booth_fbx": "Booth_Tatreez.fbx",
+      "booth_model": "res://assets/models/Booth_Tatreez.glb",
+      "character_scale": 0.96,
+      "character_offset": [0.0, 0.08, 0.06],
+      "accent_color": "#E0334C",
+      "audio_cue": "sfx_discover",
+      "greeting_ar": "أهلاً وسهلاً بك في جناح التطريز! كل غرزة في هذا الثوب تحكي اسم مدينة فلسطينية وجمال أرضها.",
+      "story_ar": "يعد الثوب الفلسطيني المطرز بغرزة الفلاح وثيقة ثقافية ناطقة، فلكل مدينة نقوشها وألوانها من نجمة رام الله إلى أشجار السرو وقبة الصخرة. أدرج فن التطريز في فلسطين على قائمة اليونسكو للتراث الثقافي عام 2021.",
+      "xp_discover": 50,
+      "quiz": {
+        "question_ar": "في أي عام أدرج التطريز الفلسطيني في قائمة اليونسكو للتراث؟",
+        "options_ar": [
+          "2021",
+          "1995",
+          "2010"
+        ],
+        "correct_index": 0,
+        "xp_reward": 100
+      }
+    },
+    {
+      "id": "historian_quds",
+      "booth_title_ar": "جناح القدس والتاريخ",
+      "character_name_ar": "المؤرخ المقدسي",
+      "character_title_ar": "حامل فانوس المعرفة والخرائط",
+      "city_ar": "القدس",
+      "era_ar": "691 ميلادي — العصور الإسلامية المتعاقبة",
+      "character_fbx": "Historian_Quds.fbx",
+      "character_model": "res://assets/models/Historian_Quds.glb",
+      "booth_fbx": "Booth_Quds.fbx",
+      "booth_model": "res://assets/models/Booth_Quds.glb",
+      "character_scale": 0.96,
+      "character_offset": [-0.30, 0.08, 0.12],
+      "accent_color": "#EAB83D",
+      "audio_cue": "sfx_discover",
+      "greeting_ar": "سلام الله عليك في قلب المعرض وجناح القدس والتاريخ! تأمل قبة الصخرة المشرفة وخرائط المدينة العتيقة.",
+      "story_ar": "يوثق المؤرخون والرحالة أسواق القدس وعكا ونابلس وخاناتها ومآذنها منذ قرون. وبجانبي مجسم قبة الصخرة المشرفة التي شُيدت عام 691 ميلادي بتصميم ثماني الأضلاع مزين بفسيفساء زرقاء وقبة ذهبية خالدة.",
+      "xp_discover": 50,
+      "quiz": {
+        "question_ar": "ما هو الشكل الهندسي لمبنى قبة الصخرة المشرفة؟",
+        "options_ar": [
+          "ثماني الأضلاع",
+          "مثلث",
+          "مخروطي"
+        ],
+        "correct_index": 0,
+        "xp_reward": 100
+      }
+    }
+  ],
+  "codex_extras": [
+    {
+      "id": "landmark_aqsa",
+      "booth_title_ar": "قبة الصخرة المشرفة",
+      "character_name_ar": "قبة الصخرة المشرفة",
+      "character_title_ar": "جوهرة العمارة الإسلامية",
+      "city_ar": "القدس",
+      "era_ar": "691 ميلادي — 72 هجري",
+      "character_model": "res://assets/models/Landmark_AqsaDome.glb",
+      "character_scale": 0.62,
+      "is_landmark": true,
+      "story_ar": "تعد قبة الصخرة المشرفة من أروع تحف العمارة الإسلامية في العالم؛ شُيدت عام 691 ميلادي بتصميم ثماني الأضلاع مزين بفسيفساء زرقاء وفيروزية وقبة ذهبية تتلألأ فوق هضبة الحرم القدسي الشريف."
+    },
+    {
+      "id": "olive_token",
+      "booth_title_ar": "غصن الزيتون الذهبي",
+      "character_name_ar": "غصن الزيتون الذهبي",
+      "character_title_ar": "رمز السلام والصمود",
+      "city_ar": "فلسطين",
+      "era_ar": "رمز تراثي خالد",
+      "character_model": "res://assets/models/OliveToken.glb",
+      "character_scale": 1.15,
+      "is_landmark": true,
+      "story_ar": "يمثل غصن الزيتون عبر التاريخ الفلسطيني رمزاً للسلام والتجذر في الأرض والعطاء المتجدد عبر الأجيال."
+    }
+  ]
+}
